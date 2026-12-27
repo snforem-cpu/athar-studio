@@ -1,0 +1,36 @@
+name: Athar Studio — Render Video
+on:
+  workflow_dispatch:
+    inputs:
+      audio_path:
+        description: "Path to MP3 audio in the repository"
+        required: true
+        default: "assets/audio/track.mp3"
+      output_name:
+        description: "Output MP4 filename"
+        required: true
+        default: "athar-studio-video.mp4"
+permissions:
+  contents: read
+actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install video tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg imagemagick librsvg2-bin fonts-noto-core
+      - name: Render video
+        run: |
+          mkdir -p output
+          bash scripts/render-video.sh "${{ inputs.audio_path }}" "output/${{ inputs.output_name }}"
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: athar-studio-video
+          path: output/*.mp4
+          if-no-files-found: error
+          retention-days: 14
