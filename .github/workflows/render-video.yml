@@ -12,7 +12,6 @@ on:
         default: "athar-studio-video.mp4"
 permissions:
   contents: read
-actions: read
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -22,7 +21,7 @@ jobs:
       - name: Install video tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg imagemagick librsvg2-bin fonts-noto-core
+          sudo apt-get install -y ffmpeg librsvg2-bin fonts-noto-core
       - name: Render video
         run: |
           mkdir -p output
