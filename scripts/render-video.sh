@@ -37,24 +37,10 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Main,Noto Naskh Arabic,$fontsize,&H00F7EEDB,&H000000FF,&H90101625,&H90000000,0,0,0,0,100,100,1.4,0,1,2.5,1.5,2,100,100,$margin,1
 Style: Gold,Noto Naskh Arabic,$fontsize,&H003FC9E8,&H000000FF,&H90101625,&H90000000,1,0,0,0,100,100,2,0,1,2.5,1.5,2,100,100,$margin,1
-Style: Small,Noto Naskh Arabic,$((fontsize*65/100)),&H00D8D0C2,&H000000FF,&H90101625,&H90000000,0,0,0,0,100,100,1,0,1,2,1,2,100,100,$margin,1
-
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:00.40,0:00:04.00,Gold,,0,0,0,,أَثَر ستوديو يقدم
 Dialogue: 1,0:00:04.00,0:00:08.00,Gold,,0,0,0,,يا رب إني إليك رجعت
-Dialogue: 0,0:00:08.00,0:00:10.00,Small,,0,0,0,,كلمات
-Dialogue: 1,0:00:10.00,0:00:11.80,Main,,0,0,0,,يامن الكيلاني
-Dialogue: 0,0:00:11.80,0:00:13.30,Small,,0,0,0,,ألحان
-Dialogue: 1,0:00:13.30,0:00:15.10,Main,,0,0,0,,آسر النور
-Dialogue: 0,0:00:15.10,0:00:16.60,Small,,0,0,0,,أداء وغناء
-Dialogue: 1,0:00:16.60,0:00:18.40,Main,,0,0,0,,سراج الدين
-Dialogue: 0,0:00:18.40,0:00:19.90,Small,,0,0,0,,توزيع موسيقي
-Dialogue: 1,0:00:19.90,0:00:21.70,Main,,0,0,0,,سليم الوتري
-Dialogue: 0,0:00:21.70,0:00:23.20,Small,,0,0,0,,إنتاج موسيقي
-Dialogue: 1,0:00:23.20,0:00:25.00,Main,,0,0,0,,مازن الأثير
-Dialogue: 0,0:00:25.00,0:00:26.50,Small,,0,0,0,,إخراج فني
-Dialogue: 1,0:00:26.50,0:00:28.50,Main,,0,0,0,,ليث الكنان
 EOF
   python3 - "$path" "$DURATION" <<'PY'
 import sys
@@ -76,7 +62,7 @@ import sys
 print(f"{(float(sys.argv[1])+3*1.2)/4:.5f}")
 PY
 )"
-  local ass="tmp/credits-$tag.ass"
+  local ass="tmp/athar-title-$tag.ass"
   local output="$OUTDIR/athar-studio-$tag.mp4"
   make_ass "$ass" "$width" "$height" "$font" "$margin"
 
