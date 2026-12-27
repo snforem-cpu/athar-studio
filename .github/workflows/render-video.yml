@@ -1,15 +1,15 @@
-name: Athar Studio — Render Video
+name: Athar Studio — Cinematic Music Video
 on:
   workflow_dispatch:
     inputs:
       audio_path:
-        description: "Path to MP3 audio in the repository"
+        description: "MP3 path in the repository"
         required: true
         default: "assets/audio/track.mp3"
-      output_name:
-        description: "Output MP4 filename"
-        required: true
-        default: "athar-studio-video.mp4"
+      lyrics_path:
+        description: "Optional synchronized SRT subtitles path"
+        required: false
+        default: "assets/lyrics/track.srt"
 permissions:
   contents: read
 jobs:
@@ -18,18 +18,20 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Install video tools
+      - name: Install FFmpeg and Arabic fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg librsvg2-bin fonts-noto-core
-      - name: Render video
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Render both formats
         run: |
           mkdir -p output
-          bash scripts/render-video.sh "${{ inputs.audio_path }}" "output/${{ inputs.output_name }}"
-      - name: Upload MP4
+          LYRICS="${{ inputs.lyrics_path }}"
+          if [ -z "$LYRICS" ] || [ ! -f "$LYRICS" ]; then LYRICS=""; fi
+          bash scripts/render-video.sh "${{ inputs.audio_path }}" output "$LYRICS"
+      - name: Upload finished videos
         uses: actions/upload-artifact@v4
         with:
-          name: athar-studio-video
+          name: athar-studio-music-videos
           path: output/*.mp4
           if-no-files-found: error
           retention-days: 14
