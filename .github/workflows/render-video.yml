@@ -18,20 +18,19 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Install FFmpeg and Arabic fonts
+      - name: Install cinematic video tools and Arabic fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
-      - name: Render both formats
+          sudo apt-get install -y ffmpeg librsvg2-bin fonts-noto-core
+      - name: Render landscape and vertical films
         run: |
-          mkdir -p output
           LYRICS="${{ inputs.lyrics_path }}"
           if [ -z "$LYRICS" ] || [ ! -f "$LYRICS" ]; then LYRICS=""; fi
           bash scripts/render-video.sh "${{ inputs.audio_path }}" output "$LYRICS"
-      - name: Upload finished videos
+      - name: Upload finished films
         uses: actions/upload-artifact@v4
         with:
-          name: athar-studio-music-videos
+          name: athar-studio-cinematic-videos
           path: output/*.mp4
           if-no-files-found: error
           retention-days: 14
