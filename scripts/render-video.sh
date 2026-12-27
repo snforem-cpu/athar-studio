@@ -75,7 +75,7 @@ render() {
 
   local filters="[0:v]drawbox=x='W*0.08+sin(t*0.22)*W*0.04':y=0:w='W*0.30':h=H:color=0xC69A4A@0.045:t=fill,drawbox=x='W*0.62+cos(t*0.16)*W*0.05':y=0:w='W*0.22':h=H:color=0x4A78B8@0.035:t=fill,vignette=PI/5,noise=alls=2:allf=t+u,format=yuv420p[bg];[1:v]scale=$((width*62/100)):$((height*62/100)):force_original_aspect_ratio=decrease,format=rgba,fade=t=in:st=0:d=2:alpha=1[logo];[bg][logo]overlay=(W-w)/2:(H-h)*0.28:format=auto,fade=t=in:st=0:d=1.6,subtitles=$ass:fontsdir=/usr/share/fonts/truetype/noto[v]"
   if [[ -f "$LYRICS" ]]; then
-    filters="${filters%[v]}[v0];[v0]subtitles=$LYRICS:fontsdir=/usr/share/fonts/truetype/noto[v]"
+    filters="${filters%\\[v\\]}[v0];[v0]subtitles=$LYRICS:fontsdir=/usr/share/fonts/truetype/noto[v]"
   fi
 
   ffmpeg -y -hide_banner -loglevel warning \
