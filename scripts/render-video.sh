@@ -73,7 +73,7 @@ render() {
   local seg
   seg="$(python3 - "$DURATION" <<'PY'
 import sys
-print(f"{float(sys.argv[1])/4:.5f}")
+print(f"{(float(sys.argv[1])+3*1.2)/4:.5f}")
 PY
 )"
   local ass="tmp/credits-$tag.ass"
@@ -94,9 +94,14 @@ PY
     esac
     filters+="[$i:v]scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},zoompan=z='min(zoom+0.00022,1.12)':x='iw/2-(iw/zoom/2)+sin(on/180)*9':y='ih/2-(ih/zoom/2)':d=1:s=${width}x${height}:fps=30,trim=duration=$seg,setpts=PTS-STARTPTS[v$i];"
   done
-  filters+="[v0][v1][v2][v3]concat=n=4:v=1:a=0[scenes];"
+  local offset1 offset2 offset3
+  offset1="$(python3 -c "print(float('$seg')-1.2)")"
+  offset2="$(python3 -c "print(2*float('$seg')-2.4)")"
+  offset3="$(python3 -c "print(3*float('$seg')-3.6)")"
+  filters+="[v0][v1]xfade=transition=fade:duration=1.2:offset=$offset1[x1];[x1][v2]xfade=transition=fade:duration=1.2:offset=$offset2[x2];[x2][v3]xfade=transition=fade:duration=1.2:offset=$offset3[scenes];"
+  filters+="[scenes]drawbox=x='mod(t*125\\,W)-W*0.35':y=0:w='W*0.12':h=H:color=0xF5D9A0@0.035:t=fill,vignette=PI/5[atmosphere];"
   filters+="[4:v]scale=$scale_logo:$scale_logo:force_original_aspect_ratio=decrease,format=rgba,colorchannelmixer=aa=0.98[brand];"
-  filters+="[scenes][brand]overlay=(W-w)/2:(H-h)*0.16:enable='between(t,0,7)+gte(t,$(python3 -c "print(max(0,float('$DURATION')-7))"))'[withlogo];"
+  filters+="[atmosphere][brand]overlay=(W-w)/2:(H-h)*0.16:enable='between(t,0,7)+gte(t,$(python3 -c "print(max(0,float('$DURATION')-7))"))'[withlogo];"
   filters+="[withlogo]subtitles=$ass:fontsdir=/usr/share/fonts/truetype/noto,fade=t=in:st=0:d=1.4,fade=t=out:st=$(python3 -c "print(max(0,float('$DURATION')-1.6))"):d=1.6,format=yuv420p[v1]"
 
   local video_map="[v1]"
