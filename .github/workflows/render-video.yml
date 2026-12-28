@@ -81,6 +81,8 @@ jobs:
           gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1 || true
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload preview site
         uses: actions/upload-pages-artifact@v3
         with:
