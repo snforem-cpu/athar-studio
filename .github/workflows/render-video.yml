@@ -15,9 +15,14 @@ on:
         default: "assets/lyrics/track.srt"
 permissions:
   contents: read
+  pages: write
+  id-token: write
 jobs:
   render:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,9 +32,11 @@ jobs:
           sudo apt-get install -y ffmpeg librsvg2-bin fonts-noto-core
       - name: Render landscape and vertical films
         run: |
+          AUDIO="${{ inputs.audio_path }}"
+          if [ -z "$AUDIO" ]; then AUDIO="assets/audio/track.mp3"; fi
           LYRICS="${{ inputs.lyrics_path }}"
           if [ -z "$LYRICS" ] || [ ! -f "$LYRICS" ]; then LYRICS=""; fi
-          bash scripts/render-video.sh "${{ inputs.audio_path }}" output "$LYRICS"
+          bash scripts/render-video.sh "$AUDIO" output "$LYRICS"
       - name: Upload finished films
         uses: actions/upload-artifact@v4
         with:
@@ -37,3 +44,47 @@ jobs:
           path: output/*.mp4
           if-no-files-found: error
           retention-days: 14
+      - name: Prepare public preview page
+        run: |
+          mkdir -p public/videos
+          cp output/athar-studio-youtube.mp4 public/videos/
+          cp output/athar-studio-vertical.mp4 public/videos/
+          cp assets/brand/logo.png public/logo.png
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="ar" dir="rtl">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <meta name="theme-color" content="#101323">
+            <title>أَثَر ستوديو — معاينة الفيديو</title>
+            <style>
+              *{box-sizing:border-box}body{margin:0;background:#101323;color:#f7f4ed;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+              main{max-width:900px;margin:auto;padding:28px 16px 56px}.brand{text-align:center;margin:10px 0 28px}
+              .brand img{width:88px;height:88px;object-fit:contain}.brand h1{font-size:26px;margin:8px 0}.brand p{color:#c9c3b6;margin:0}
+              section{background:#1a2034;border:1px solid #343b53;border-radius:16px;padding:16px;margin:18px 0}
+              h2{font-size:19px;margin:0 0 12px}video{display:block;width:100%;max-height:75vh;background:#05070d;border-radius:10px}
+              .note{text-align:center;color:#c9c3b6;font-size:14px;margin-top:24px}
+            </style>
+          </head>
+          <body><main>
+            <header class="brand"><img src="logo.png" alt="شعار أَثَر ستوديو"><h1>أَثَر ستوديو</h1><p>معاينة أغنية «يا رب إني إليك رجعت»</p></header>
+            <section><h2>النسخة الأفقية — يوتيوب</h2><video controls playsinline preload="metadata"><source src="videos/athar-studio-youtube.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video></section>
+            <section><h2>النسخة العمودية — تيك توك وريلز</h2><video controls playsinline preload="metadata"><source src="videos/athar-studio-vertical.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video></section>
+            <p class="note">شاهد النسختين أولاً، ثم قرر إن كنت تريد تنزيلهما أو نشرهما.</p>
+          </main></body></html>
+          HTML
+      - name: Enable GitHub Pages with Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1 || true
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload preview site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy preview site
+        id: deployment
+        uses: actions/deploy-pages@v4
