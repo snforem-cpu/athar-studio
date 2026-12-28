@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#030b20"/><stop offset=".62" stop-color="#152b4c"/><stop offset="1" stop-color="#5b5260"/></linearGradient><radialGradient id="glow"><stop stop-color="#e9c58a" stop-opacity=".55"/><stop offset="1" stop-color="#e9c58a" stop-opacity="0"/></radialGradient></defs>
-<rect width="1920" height="1080" fill="url(#s)"/>
-<circle cx="1450" cy="250" r="250" fill="url(#glow)"/><path d="M1470 120 A125 125 0 1 0 1595 245 A105 105 0 1 1 1470 120" fill="#f5dfb2"/>
-<g fill="#fff0cf" opacity=".7"><circle cx="240" cy="160" r="3"/><circle cx="480" cy="270" r="2"/><circle cx="710" cy="120" r="3"/><circle cx="920" cy="235" r="2"/><circle cx="1130" cy="95" r="2"/><circle cx="1700" cy="420" r="3"/><circle cx="360" cy="430" r="2"/><circle cx="820" cy="420" r="2"/><circle cx="1260" cy="390" r="2"/></g>
-<path d="M0 770 Q250 690 470 780 T920 740 T1390 770 T1920 700 V1080 H0Z" fill="#142942"/>
-<path d="M0 880 Q260 800 520 880 T1040 850 T1560 870 T1920 820 V1080 H0Z" fill="#0a1a30"/>
-<g fill="#071426"><path d="M0 890 L200 740 340 890Z"/><path d="M280 900 L510 700 690 900Z"/><path d="M1430 900 L1650 720 1840 900Z"/></g>
-</svg>
